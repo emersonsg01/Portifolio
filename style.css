@@ -350,6 +350,25 @@ kbd { font-family: var(--mono); font-size: 0.8em; padding: 1px 6px; border: 1px 
 .browser-bar span { margin-left: 12px; flex: 1; font-family: var(--mono); font-size: 0.66rem; color: #8b8b92; background: #0d0d0f; border-radius: 6px; padding: 4px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .browser img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 
+/* vídeo institucional (estudos de caso e cases com `video`) */
+.video-frame {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+    border-radius: 14px; background: #000; border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+}
+.case-visual .video-frame { max-width: 640px; }
+.video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-sound {
+    position: absolute; left: 16px; bottom: 16px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px; font-size: 0.72rem;
+    color: #fff; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: background-color 0.25s, border-color 0.25s, transform 0.3s var(--ease);
+}
+.video-sound:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+.video-frame.com-som .video-sound { display: none; }
+
 /* capas desenhadas para projetos sem deploy */
 .art { width: 100%; max-width: 560px; color: #f3f1ec; }
 
@@ -712,6 +731,8 @@ kbd { font-family: var(--mono); font-size: 0.8em; padding: 1px 6px; border: 1px 
     .art-cards .c3, .case:hover .art-cards .c3 { transform: translateX(28px) translateY(-10px) rotate(6deg); }
     .art-cards .c4, .case:hover .art-cards .c4 { transform: translateX(82px) rotate(17deg); }
     .pixel { width: 150px; }
+    .video-sound { left: 10px; bottom: 10px; padding: 7px 12px; font-size: 0.62rem; }
+    .video-frame { border-radius: 10px; }
     .insights { grid-template-columns: 1fr; }
     .spotlight { gap: 32px; border-radius: 24px; }
     .metrics > div { flex-direction: column; gap: 2px; }

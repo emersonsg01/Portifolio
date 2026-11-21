@@ -11,11 +11,13 @@ const LANG_COLORS = {
     Vue: '#41b883',
     HTML: '#e34c26',
     CSS: '#663399',
+    Shell: '#89e051',
+    GDScript: '#355570',
 };
 
 // Projetos em destaque: viram "cases" grandes na seção #projetos.
 // Use `shot` (screenshot em assets/shots) para projetos no ar, ou `art` para uma capa desenhada:
-// 'pipeline', 'cards' ou 'voxel'.
+// 'pipeline', 'cards' ou 'voxel'. Com `video` (assets/videos), o vídeo institucional entra no lugar da imagem.
 const featured = [
     {
         title: 'Pokédex',
@@ -62,6 +64,7 @@ const featured = [
         desc: 'Laboratório de matemática e física: calculadora científica, gráficos de funções, mais de 60 fórmulas que se resolvem para qualquer variável, simulações animadas, conversor, finanças e estatística.',
         tags: ['React', 'TypeScript', 'Chart.js', 'KaTeX', 'Vitest'],
         shot: 'assets/shots/genial.webp',
+        video: { src: 'assets/videos/genial.mp4', poster: 'assets/videos/genial.webp' },
         demo: 'https://genial-five.vercel.app',
         repo: GH + 'Genial',
     },
@@ -80,6 +83,7 @@ const featured = [
 // Cada um tem blocos opcionais: problem, list, risk (só o Terra Viva), cards, chips e metrics.
 // Os números vêm da documentação de cada repositório (docs/ do Terra Viva e do Lumen Cut, README do Ultra Upscale).
 // Sem `demo` nem `repo` (repositório privado e app desktop), o cabeçalho mostra só o selo "Privado".
+// Com `video`, o vídeo institucional substitui o screenshot.
 const spotlights = [
     {
         id: 'terra-viva',
@@ -90,13 +94,14 @@ const spotlights = [
         lead: 'Um painel que cruza satélites, agências meteorológicas e redes de sensores do mundo inteiro para responder uma pergunta simples: o que está acontecendo com o clima neste lugar, agora?',
         shot: 'assets/shots/terra-viva.webp',
         shotAlt: 'Tela Planeta do Terra Viva: globo 3D com focos de queimada sobre a América do Sul',
+        video: { src: 'assets/videos/terra-viva.mp4', poster: 'assets/videos/terra-viva.webp' },
         demo: 'https://monitoramento-climatico.vercel.app',
         stack: ['Vue 2', 'Vuetify', 'globe.gl', 'three.js', 'WebGL', 'Leaflet', 'axios'],
         problem: { label: 'O problema', text: 'Os dados sobre o clima existem, mas estão espalhados: queimadas no INPE, sismos no USGS, imagens de satélite na NASA, previsão em outro serviço. Cada fonte mostra só uma parte. O Terra Viva junta todas num lugar e, mais importante, cruza umas com as outras.' },
         list: { label: '5 telas', items: [
-            ['Planeta', 'Globo 3D com focos de queimada, desmatamento, sismos, ciclones, sombra dia/noite e imagem real de satélite.'],
+            ['Planeta', 'Globo 3D com queimadas, desmatamento, sismos, ciclones, vento, satélites em órbita, aeronaves ao vivo e ~12 mil câmeras pelo mundo.'],
             ['Ao vivo', 'A Terra inteira fotografada a 1,5 milhão de km pela câmera EPIC, da NASA.'],
-            ['Análise', 'Índice de risco de 0 a 100 para qualquer ponto do planeta, com observações explicadas.'],
+            ['Análise', 'Índice de risco de 0 a 100 para qualquer ponto do planeta, câmeras próximas e passagens da ISS sobre o local.'],
             ['Radar', 'Radar de chuva animado sobre mapa escuro ou satélite.'],
             ['Alertas', 'Feed global por gravidade e 16 cidades monitoradas, ordenadas por risco.'],
         ] },
@@ -107,7 +112,7 @@ const spotlights = [
             ['danger', 'Ciclone se aproximando', 'Compara as duas últimas posições da trajetória para saber se ele chega ou se afasta.', 'NASA EONET'],
             ['info', 'Chance de aurora', 'Índice Kp alto o bastante para a sua latitude, com a cobertura de nuvens prevista.', 'NOAA SWPC · Open-Meteo'],
         ] },
-        chips: { label: '11 fontes de dados · todas gratuitas e sem chave de API', items: ['INPE Queimadas', 'INPE DETER', 'NASA GIBS', 'NASA EPIC', 'NASA EONET', 'NOAA STAR', 'NOAA SWPC', 'USGS', 'Open-Meteo', 'RainViewer', 'BigDataCloud'] },
+        chips: { label: '22 fontes abertas · 0 chaves de API', items: ['INPE Queimadas', 'INPE DETER', 'NASA GIBS', 'NASA EPIC', 'NASA EONET', 'NASA CMR', 'NOAA STAR', 'NOAA SWPC', 'NOAA GFS', 'NOAA NHC', 'NOAA nowCOAST', 'USGS', 'NIFC', 'Open-Meteo', 'RainViewer', 'CelesTrak', 'Launch Library 2', 'Radio Browser', 'adsb.fi', 'OpenStreetMap', 'Esri', 'BigDataCloud'] },
         metrics: { label: 'Desempenho · antes → depois da otimização', rows: [
             ['FPS do globo', '15', '120'],
             ['Chamadas de desenho', '3.803', '~500'],
@@ -117,12 +122,45 @@ const spotlights = [
         ] },
     },
     {
+        id: 'projetista',
+        title: 'Projetista',
+        titleHtml: 'Proje<em>tista</em>',
+        kicker: 'CAD paramétrico com IA · app para Windows',
+        lead: 'Um CAD paramétrico de verdade, com kernel B-rep exato, em que o Claude modela, enxerga e valida a peça pelo MCP enquanto você acompanha cada passo ao vivo na tela.',
+        video: { src: 'assets/videos/projetista.mp4', poster: 'assets/videos/projetista.webp' },
+        repo: GH + 'Projetista',
+        stack: ['JavaScript', 'Electron', 'OpenCascade (WASM)', 'WebGL', 'Web Workers', 'Node.js', 'MCP'],
+        problem: { label: 'A ideia', text: 'CAD profissional custa caro e a IA ainda não modela peças de verdade. O Projetista junta o fluxo dos grandes CADs (linha do tempo do Fusion 360, esboços do FreeCAD, assistente de furos do SolidWorks, interface do Inventor) sobre o kernel exato do OpenCascade, e abre tudo para o Claude por um servidor MCP nativo.' },
+        list: { label: 'O que ele faz', items: [
+            ['Esboço com restrições', 'Solver com 17 tipos de restrição, cotas por expressão (como L/2) e indicação de graus de liberdade.'],
+            ['31 recursos de modelagem', 'Extrusão, revolução, loft, varredura, filetes, casca, furos ISO M2–M24, padrões e booleanas.'],
+            ['Claude modela pelo MCP', '13 ferramentas para criar, medir, analisar, otimizar e exportar. Com o app aberto, os renders saem da sua GPU.'],
+            ['Precisão de engenharia', 'Geometria exata com tolerância de 1e-7 mm; volume e inércia batem com a fórmula analítica nos testes.'],
+            ['Pronto para fabricar', 'STEP exato para SolidWorks e Fusion, STL e 3MF para impressão 3D e desenho técnico com linhas ocultas.'],
+        ] },
+        cards: { label: 'Como o Claude projeta uma peça', items: [
+            ['info', '1 · Lê o manual', 'Consulta a referência de modelagem e define os parâmetros com unidades e expressões.', 'feature_reference · set_parameters'],
+            ['violet', '2 · Modela', 'Adiciona esboços e recursos na linha do tempo, que regenera só a partir do que mudou.', 'add_features · edit_timeline'],
+            ['warn', '3 · Enxerga e confere', 'Pede imagens da peça, mede distâncias exatas e calcula massa, centro de gravidade e interferências.', 'render_view · measure · analyze'],
+            ['good', '4 · Entrega', 'Exporta o modelo para fabricação e gera o desenho técnico com cotas e chamadas de furos.', 'export_model · technical_drawing'],
+        ] },
+        chips: { label: 'Formatos e precisão', items: ['STEP (B-rep exato)', 'STL', '3MF', 'OBJ', 'GLB', 'desenho SVG A3/A4', 'tolerância 1e-7 mm', 'furos ISO M2–M24', 'seleção por intenção'] },
+        metrics: { label: 'Medido num Ryzen 9 com 32 threads', rows: [
+            ['Estudo paramétrico, 30 variantes', '30,8 s', '2,5 s'],
+            ['Ganho com processamento paralelo', '', '~12×'],
+            ['Otimização com 52 avaliações', '', '~1 s'],
+            ['Erro relativo do volume nos testes', '', '≤ 1e-9'],
+            ['Tesselagem multithread', '', '~2×'],
+        ] },
+    },
+    {
         id: 'lumen-cut',
         title: 'Lumen Cut',
         titleHtml: 'Lumen <em>Cut</em>',
         kicker: 'Editor de vídeo com IA · app para Windows',
         lead: 'Um editor de vídeo completo, escrito em HTML, CSS e JavaScript puros, que roda no navegador ou como programa instalável. Você descreve a edição e a IA corta, cria títulos animados, aplica cor, efeitos e transições sozinha.',
         shot: 'assets/shots/lumen-cut.webp',
+        video: { src: 'assets/videos/lumen-cut.mp4', poster: 'assets/videos/lumen-cut.webp' },
         shotAlt: 'Lumen Cut com um projeto aberto: prévia com título animado, linha do tempo com quatro clipes, transições e trilha de áudio',
         stack: ['JavaScript', 'WebGL2', 'WebCodecs', 'FFmpeg.wasm', 'Tauri', 'Rust', 'FFmpeg', 'Real-ESRGAN', 'MCP'],
         problem: { label: 'A ideia', text: 'Editores profissionais são pesados e caros; os de navegador são limitados. O Lumen Cut usa o melhor de cada lado: no navegador, WebGL2 e WebCodecs põem a GPU para compor e codificar; no desktop (Tauri + Rust), o FFmpeg nativo exporta sem limite de memória, com todos os núcleos ou o codificador da placa. São cerca de 12.700 linhas de JavaScript sem nenhuma etapa de build.' },
@@ -186,6 +224,11 @@ const spotlights = [
 // `demo` só quando há deploy no ar; `shot` mostra a prévia ao passar o mouse.
 // Sem `repo`, a linha mostra "Privado" no lugar do link para o código.
 const projects = [
+    { year: 2026, title: 'Projetista', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato que o Claude opera pelo MCP.', repo: GH + 'Projetista', shot: 'assets/videos/projetista.webp' },
+    { year: 2026, title: 'Social Hub', lang: 'TypeScript', stack: ['Electron', 'Capacitor', 'IA'], cat: ['web', 'ia'], desc: 'Gerencia, analisa e agenda posts em 6 redes, com assistente de IA e MCP.', repo: GH + 'Social-Midia' },
+    { year: 2026, title: 'Max Downloader', lang: 'JavaScript', stack: ['Python', 'yt-dlp', 'FFmpeg'], cat: ['web'], desc: 'Baixa vídeo ou áudio de 1.800+ sites, até 8K, com interface no estilo macOS.', repo: GH + 'Max-Downloader' },
+    { year: 2026, title: 'E OS', lang: 'Shell', stack: ['Debian', 'QML', 'Docker'], cat: ['backend'], desc: 'Sistema operacional leve baseado em Linux, com interface própria e instalador.', repo: GH + 'E-OS', shot: 'assets/shots/e-os.webp' },
+    { year: 2026, title: 'New Craft', lang: 'GDScript', stack: ['Godot 4', 'Compute shaders'], cat: ['jogos'], desc: 'Mundo aberto em voxels com terreno até 32 km, clima e tudo gerado por código.', repo: GH + 'New-Craft' },
     { year: 2026, title: 'Lumen Cut', lang: 'JavaScript', stack: ['Tauri', 'WebGL2', 'IA'], cat: ['web', 'ia'], desc: 'Editor de vídeo com edição automática por IA e servidor MCP.', shot: 'assets/shots/lumen-cut.webp' },
     { year: 2026, title: 'Ultra Upscale', lang: 'Python', stack: ['PyTorch', 'FastAPI'], cat: ['ia'], desc: 'Estúdio fotográfico local com 26 upscalers e IA generativa.', shot: 'assets/shots/ultra-upscale.webp' },
     { year: 2026, title: 'Terra Viva', lang: 'Vue', stack: ['WebGL', 'globe.gl', 'Leaflet'], cat: ['web'], desc: 'Monitoramento climático global com satélites, INPE e índice de risco.', demo: 'https://monitoramento-climatico.vercel.app', shot: 'assets/shots/terra-viva.webp' },
@@ -216,12 +259,13 @@ const projects = [
 
 // Linguagem principal de cada repositório próprio (sem forks).
 const LANG_SHARE = [
-    ['JavaScript', 11, LANG_COLORS.JavaScript],
+    ['JavaScript', 13, LANG_COLORS.JavaScript],
     ['Java', 4, LANG_COLORS.Java],
     ['HTML & CSS', 4, LANG_COLORS.HTML],
     ['Python', 4, LANG_COLORS.Python],
-    ['TypeScript', 2, LANG_COLORS.TypeScript],
+    ['TypeScript', 3, LANG_COLORS.TypeScript],
     ['PHP & Vue', 3, LANG_COLORS.Vue],
+    ['Shell & GDScript', 2, LANG_COLORS.Shell],
 ];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -281,6 +325,15 @@ function linksFor(p, cls = '') {
     return demo + repo;
 }
 
+// Vídeo institucional: toca sem som e em loop quando aparece na tela (setupVideos);
+// o botão recomeça do início com som e controles.
+function videoPlayer(v, titulo) {
+    return `<div class="video-frame">
+            <video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none" aria-label="Vídeo de apresentação do ${esc(titulo)}"></video>
+            <button class="video-sound mono" type="button"><span aria-hidden="true">▶</span> Assistir com som</button>
+        </div>`;
+}
+
 function renderSpotlights() {
     const blocoLista = (b) => `
             <div class="spot-block">
@@ -316,7 +369,7 @@ function renderSpotlights() {
         </div>
 
         <div class="spot-shot">
-            <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${esc(s.demo ? s.demo.replace('https://', '') : s.title)}</span></div><img src="${s.shot}" alt="${esc(s.shotAlt)}" loading="lazy" width="1440" height="900"></div>
+            ${s.video ? videoPlayer(s.video, s.title) : `<div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${esc(s.demo ? s.demo.replace('https://', '') : s.title)}</span></div><img src="${s.shot}" alt="${esc(s.shotAlt)}" loading="lazy" width="1440" height="900"></div>`}
         </div>
 
         <div class="spot-grid">
@@ -357,7 +410,7 @@ function renderSpotlights() {
 
 function renderFeatured() {
     document.getElementById('featured').innerHTML = featured.map((p, i) => {
-        const visual = p.shot
+        const visual = p.video ? videoPlayer(p.video, p.title) : p.shot
             ? `<div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${esc(p.demo.replace('https://', ''))}</span></div><img src="${p.shot}" alt="Tela do projeto ${esc(p.title)}" loading="lazy" width="1200" height="750"></div>`
             : ARTS[p.art]();
         return `
@@ -400,6 +453,29 @@ function renderLangs() {
         .map(([, n, c], i) => `<span style="flex:${n};background:${c};transition-delay:${i * 90}ms"></span>`).join('');
     document.getElementById('langLegend').innerHTML = LANG_SHARE
         .map(([name, n, c]) => `<li><i style="background:${c}"></i>${name}<b>${Math.round((n / total) * 100)}%</b></li>`).join('');
+}
+
+function setupVideos() {
+    const frames = document.querySelectorAll('.video-frame');
+    const io = 'IntersectionObserver' in window && !reduceMotion
+        ? new IntersectionObserver((entries) => {
+            entries.forEach(({ target, isIntersecting }) => {
+                const v = target.querySelector('video');
+                if (!isIntersecting) v.pause();
+                else if (!target.classList.contains('com-som')) v.play().catch(() => {});
+            });
+        }, { threshold: 0.5 })
+        : null;
+    frames.forEach((f) => {
+        const v = f.querySelector('video');
+        f.querySelector('.video-sound').addEventListener('click', () => {
+            document.querySelectorAll('.video-frame.com-som video').forEach((outro) => { if (outro !== v) outro.pause(); });
+            f.classList.add('com-som');
+            Object.assign(v, { muted: false, loop: false, controls: true, currentTime: 0 });
+            v.play().catch(() => {});
+        });
+        if (io) io.observe(f);
+    });
 }
 
 function setupFilters() {
@@ -797,6 +873,7 @@ renderSpotlights();
 renderFeatured();
 renderProjects('todos');
 renderLangs();
+setupVideos();
 setupFilters();
 setupPeek();
 setupNav();
