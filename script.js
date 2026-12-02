@@ -157,7 +157,6 @@ const spotlights = [
         kicker: 'CAD paramétrico com IA · app para Windows',
         lead: 'Um CAD paramétrico de verdade, com kernel B-rep exato, em que o Claude modela, enxerga e valida a peça pelo MCP enquanto você acompanha cada passo ao vivo na tela.',
         video: { src: 'assets/videos/projetista.mp4', poster: 'assets/videos/projetista.webp' },
-        repo: GH + 'Projetista',
         stack: ['JavaScript', 'Electron', 'OpenCascade (WASM)', 'WebGL', 'Web Workers', 'Node.js', 'MCP'],
         problem: { label: 'A ideia', text: 'CAD profissional custa caro e a IA ainda não modela peças de verdade. O Tesseract CAD junta o fluxo dos grandes CADs (linha do tempo do Fusion 360, esboços do FreeCAD, assistente de furos do SolidWorks, interface do Inventor) sobre o kernel exato do OpenCascade, e abre tudo para o Claude por um servidor MCP nativo.' },
         list: { label: 'O que ele faz', items: [
@@ -259,11 +258,11 @@ const spotlights = [
 // Com `app`, a linha mostra o ícone e o link "Baixar", que baixa só o launcher (nunca o programa).
 const projects = [
     { year: 2026, title: 'Tesseract Studio', lang: 'JavaScript', stack: ['Electron', 'React', 'Vite'], cat: ['web'], desc: 'Launcher que instala, atualiza e desinstala todos os programas da Tesseract Studio.', app: 'tesseract-studio' },
-    { year: 2026, title: 'Tesseract CAD', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato que o Claude opera pelo MCP. Antes Projetista.', repo: GH + 'Projetista', shot: 'assets/videos/projetista.webp', app: 'tesseract-cad' },
+    { year: 2026, title: 'Tesseract CAD', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato que o Claude opera pelo MCP. Antes Projetista.', shot: 'assets/videos/projetista.webp', app: 'tesseract-cad' },
     { year: 2026, title: 'Tesseract Audio Editor', lang: 'JavaScript', stack: ['Electron', 'Web Audio', 'FFmpeg'], cat: ['web'], desc: 'Editor de áudio multipista com DSP próprio, som espacial 3D e 18 formatos.', app: 'tesseract-audio-editor' },
     { year: 2026, title: 'Tesseract Music', lang: 'JavaScript', stack: ['Electron', 'Web Audio'], cat: ['web'], desc: 'Academia de música com 8 instrumentos, 96 aulas e feedback pelo microfone. Antes Tonalis.', app: 'tesseract-music' },
     { year: 2026, title: 'Social Hub', lang: 'TypeScript', stack: ['Electron', 'Capacitor', 'IA'], cat: ['web', 'ia'], desc: 'Gerencia, analisa e agenda posts em 6 redes, com assistente de IA e MCP.', repo: GH + 'Social-Midia' },
-    { year: 2026, title: 'Tesseract Downloader', lang: 'Python', stack: ['yt-dlp', 'FFmpeg', 'pywebview'], cat: ['web'], desc: 'Baixa vídeo ou áudio de 1.800+ sites, até 8K, com interface no estilo macOS. Antes Max Downloader.', repo: GH + 'Max-Downloader', app: 'tesseract-downloader' },
+    { year: 2026, title: 'Tesseract Downloader', lang: 'Python', stack: ['yt-dlp', 'FFmpeg', 'pywebview'], cat: ['web'], desc: 'Baixa vídeo ou áudio de 1.800+ sites, até 8K, com interface no estilo macOS. Antes Max Downloader.', app: 'tesseract-downloader' },
     { year: 2026, title: 'E OS', lang: 'Shell', stack: ['Debian', 'QML', 'Docker'], cat: ['backend'], desc: 'Sistema operacional leve baseado em Linux, com interface própria e instalador.', repo: GH + 'E-OS', shot: 'assets/shots/e-os.webp' },
     { year: 2026, title: 'New Craft', lang: 'GDScript', stack: ['Godot 4', 'Compute shaders'], cat: ['jogos'], desc: 'Mundo aberto em voxels com terreno até 32 km, clima e tudo gerado por código.', repo: GH + 'New-Craft' },
     { year: 2026, title: 'Tesseract Film Editor', lang: 'JavaScript', stack: ['Tauri', 'WebGL2', 'IA'], cat: ['web', 'ia'], desc: 'Editor de vídeo com edição automática por IA e servidor MCP. Antes Lumen Cut.', shot: 'assets/shots/lumen-cut.webp', app: 'tesseract-film-editor' },
@@ -366,7 +365,10 @@ function linksFor(p, cls = '') {
     const demo = p.demo ? `<a href="${p.demo}" class="${cls ? cls + ' btn-primary' : 'demo'}" target="_blank" rel="noopener">${cls ? 'Ver online' : 'Online'} ↗</a>` : '';
     const repo = p.repo
         ? `<a href="${p.repo}" class="${cls ? cls + ' btn-ghost' : ''}" target="_blank" rel="noopener">Código</a>`
-        : (dl ? '' : `<span class="private ${cls ? 'private-lg' : ''}" title="Repositório privado">Privado</span>`);
+        : dl ? ''
+        // Programas da Tesseract Studio não têm link de código nem de download: são instalados pelo launcher.
+        : p.app ? `<span class="private ${cls ? 'private-lg' : ''}" title="Instalado pelo launcher Tesseract Studio">No launcher</span>`
+        : `<span class="private ${cls ? 'private-lg' : ''}" title="Repositório privado">Privado</span>`;
     return dl + demo + repo;
 }
 
@@ -925,7 +927,7 @@ function setupPalette() {
         ...spotlights.map((s) => ({ group: 'Projetos', icon: '★', label: `${s.title} · estudo de caso`, hint: 'em foco', run: () => goTo(s.id) })),
         ...projects.map((p) => ({
             group: 'Projetos', icon: p.demo ? '●' : p.app ? '↓' : '‹›', label: p.title,
-            hint: p.demo ? 'ver online' : p.repo ? 'código' : p.app ? 'no Tesseract Studio' : 'privado',
+            hint: p.demo ? 'ver online' : p.repo ? 'código' : p.app ? 'no launcher' : 'privado',
             run: () => (p.demo || p.repo ? openUrl(p.demo || p.repo) : p.app ? goTo('tesseract') : goTo('arquivo')),
         })),
     ];
