@@ -2,6 +2,31 @@ const GH = 'https://github.com/emersonsg01/';
 const WHATSAPP = 'https://wa.me/5512996200288/';
 const LINKEDIN = 'https://www.linkedin.com/in/emerson-gon%C3%A7alves-a9ba6582/';
 
+// Tesseract Studio: os programas desktop só são instalados pelo launcher.
+// O site baixa apenas o launcher, do repositório público de releases, sempre com o mesmo nome de arquivo.
+const LAUNCHER_DL = 'https://github.com/emersonsg01/tesseract-studio-releases/releases/latest/download/';
+const LAUNCHER_RELEASES = 'https://github.com/emersonsg01/tesseract-studio-releases/releases';
+const LAUNCHER_FILES = {
+    windows: { file: 'Tesseract-Studio-Setup.exe', label: 'Windows', note: 'Windows 10 e 11 · 64 bits' },
+    appimage: { file: 'Tesseract-Studio.AppImage', label: 'Linux', note: 'AppImage · qualquer distribuição' },
+    deb: { file: 'Tesseract-Studio.deb', label: 'Debian / Ubuntu', note: 'pacote .deb' },
+    // soon: true enquanto não houver instalador publicado (o build do macOS ainda não saiu).
+    mac: { file: 'Tesseract-Studio.dmg', label: 'macOS', note: 'em breve', soon: true },
+};
+
+// Programas da Tesseract Studio (mesmos ids e ícones do catálogo do launcher).
+// `spot` liga ao estudo de caso, quando existe; `aka` é o nome antigo.
+const tesseractApps = [
+    { app: 'tesseract-audio-editor', name: 'Tesseract Audio Editor', cat: 'Áudio', desc: 'Editor multipista com 28 efeitos, som espacial 3D até 9.1.6 e exportação em 18 formatos.' },
+    { app: 'tesseract-film-editor', name: 'Tesseract Film Editor', cat: 'Vídeo', aka: 'Lumen Cut', spot: 'lumen-cut', desc: 'Editor de vídeo com edição automática por IA, efeitos na GPU e FFmpeg nativo.' },
+    { app: 'tesseract-photo-editor', name: 'Tesseract Photo Editor', cat: 'Imagem', aka: 'Ultra Upscale', spot: 'ultra-upscale', desc: 'Estúdio fotográfico com IA, 100% local: biblioteca, revelação, camadas e álbuns.' },
+    { app: 'tesseract-cad', name: 'Tesseract CAD', cat: 'CAD', aka: 'Projetista', spot: 'projetista', desc: 'CAD paramétrico com OpenCascade, GPU e servidor MCP para o Claude.' },
+    { app: 'tesseract-climatic', name: 'Tesseract Climatic Monitoring', cat: 'Ciência', aka: 'Terra Viva', spot: 'terra-viva', desc: 'O clima do planeta em tempo real, com satélites, aeronaves e alarmes.' },
+    { app: 'tesseract-music', name: 'Tesseract Music', cat: 'Educação', aka: 'Tonalis', desc: 'Academia de música com 8 instrumentos, 96 aulas, afinador e metrônomo.' },
+    { app: 'tesseract-downloader', name: 'Tesseract Downloader', cat: 'Utilitários', aka: 'Max Downloader', desc: 'Baixa vídeo ou áudio de mais de 1.800 sites, até 8K.' },
+];
+const appName = (id) => (tesseractApps.find((a) => a.app === id) || {}).name || 'programa';
+
 const LANG_COLORS = {
     JavaScript: '#f1e05a',
     TypeScript: '#3178c6',
@@ -81,23 +106,26 @@ const featured = [
 
 // Estudos de caso "Em foco": renderizados em #spotlights, antes dos destaques.
 // Cada um tem blocos opcionais: problem, list, risk (só o Terra Viva), cards, chips e metrics.
-// Os números vêm da documentação de cada repositório (docs/ do Terra Viva e do Lumen Cut, README do Ultra Upscale).
+// Os números vêm da documentação de cada repositório (docs/ do monitoramento-climatico e do Lumen-Cut, README do Ultra-Upscale).
+// Com `app`, o caso é um programa da Tesseract Studio: ganha o ícone e o botão que baixa o launcher.
 // Sem `demo` nem `repo` (repositório privado e app desktop), o cabeçalho mostra só o selo "Privado".
 // Com `video`, o vídeo institucional substitui o screenshot.
 const spotlights = [
     {
         id: 'terra-viva',
-        title: 'Terra Viva',
-        titleHtml: 'Terra <em>Viva</em>',
+        title: 'Tesseract Climatic Monitoring',
+        titleHtml: 'Tesseract <em>Climatic</em> Monitoring',
+        app: 'tesseract-climatic',
+        aka: 'Terra Viva',
         kicker: 'Monitoramento climático global',
         live: true,
         lead: 'Um painel que cruza satélites, agências meteorológicas e redes de sensores do mundo inteiro para responder uma pergunta simples: o que está acontecendo com o clima neste lugar, agora?',
         shot: 'assets/shots/terra-viva.webp',
-        shotAlt: 'Tela Planeta do Terra Viva: globo 3D com focos de queimada sobre a América do Sul',
+        shotAlt: 'Tela Planeta do Tesseract Climatic Monitoring: globo 3D com focos de queimada sobre a América do Sul',
         video: { src: 'assets/videos/terra-viva.mp4', poster: 'assets/videos/terra-viva.webp' },
         demo: 'https://monitoramento-climatico.vercel.app',
         stack: ['Vue 2', 'Vuetify', 'globe.gl', 'three.js', 'WebGL', 'Leaflet', 'axios'],
-        problem: { label: 'O problema', text: 'Os dados sobre o clima existem, mas estão espalhados: queimadas no INPE, sismos no USGS, imagens de satélite na NASA, previsão em outro serviço. Cada fonte mostra só uma parte. O Terra Viva junta todas num lugar e, mais importante, cruza umas com as outras.' },
+        problem: { label: 'O problema', text: 'Os dados sobre o clima existem, mas estão espalhados: queimadas no INPE, sismos no USGS, imagens de satélite na NASA, previsão em outro serviço. Cada fonte mostra só uma parte. O Tesseract Climatic Monitoring junta todas num lugar e, mais importante, cruza umas com as outras.' },
         list: { label: '5 telas', items: [
             ['Planeta', 'Globo 3D com queimadas, desmatamento, sismos, ciclones, vento, satélites em órbita, aeronaves ao vivo e ~12 mil câmeras pelo mundo.'],
             ['Ao vivo', 'A Terra inteira fotografada a 1,5 milhão de km pela câmera EPIC, da NASA.'],
@@ -123,14 +151,16 @@ const spotlights = [
     },
     {
         id: 'projetista',
-        title: 'Projetista',
-        titleHtml: 'Proje<em>tista</em>',
+        title: 'Tesseract CAD',
+        titleHtml: 'Tesseract <em>CAD</em>',
+        app: 'tesseract-cad',
+        aka: 'Projetista',
         kicker: 'CAD paramétrico com IA · app para Windows',
         lead: 'Um CAD paramétrico de verdade, com kernel B-rep exato, em que o Claude modela, enxerga e valida a peça pelo MCP enquanto você acompanha cada passo ao vivo na tela.',
         video: { src: 'assets/videos/projetista.mp4', poster: 'assets/videos/projetista.webp' },
         repo: GH + 'Projetista',
         stack: ['JavaScript', 'Electron', 'OpenCascade (WASM)', 'WebGL', 'Web Workers', 'Node.js', 'MCP'],
-        problem: { label: 'A ideia', text: 'CAD profissional custa caro e a IA ainda não modela peças de verdade. O Projetista junta o fluxo dos grandes CADs (linha do tempo do Fusion 360, esboços do FreeCAD, assistente de furos do SolidWorks, interface do Inventor) sobre o kernel exato do OpenCascade, e abre tudo para o Claude por um servidor MCP nativo.' },
+        problem: { label: 'A ideia', text: 'CAD profissional custa caro e a IA ainda não modela peças de verdade. O Tesseract CAD junta o fluxo dos grandes CADs (linha do tempo do Fusion 360, esboços do FreeCAD, assistente de furos do SolidWorks, interface do Inventor) sobre o kernel exato do OpenCascade, e abre tudo para o Claude por um servidor MCP nativo.' },
         list: { label: 'O que ele faz', items: [
             ['Esboço com restrições', 'Solver com 17 tipos de restrição, cotas por expressão (como L/2) e indicação de graus de liberdade.'],
             ['31 recursos de modelagem', 'Extrusão, revolução, loft, varredura, filetes, casca, furos ISO M2–M24, padrões e booleanas.'],
@@ -155,15 +185,17 @@ const spotlights = [
     },
     {
         id: 'lumen-cut',
-        title: 'Lumen Cut',
-        titleHtml: 'Lumen <em>Cut</em>',
+        title: 'Tesseract Film Editor',
+        titleHtml: 'Tesseract <em>Film</em> Editor',
+        app: 'tesseract-film-editor',
+        aka: 'Lumen Cut',
         kicker: 'Editor de vídeo com IA · app para Windows',
         lead: 'Um editor de vídeo completo, escrito em HTML, CSS e JavaScript puros, que roda no navegador ou como programa instalável. Você descreve a edição e a IA corta, cria títulos animados, aplica cor, efeitos e transições sozinha.',
         shot: 'assets/shots/lumen-cut.webp',
         video: { src: 'assets/videos/lumen-cut.mp4', poster: 'assets/videos/lumen-cut.webp' },
-        shotAlt: 'Lumen Cut com um projeto aberto: prévia com título animado, linha do tempo com quatro clipes, transições e trilha de áudio',
+        shotAlt: 'Tesseract Film Editor com um projeto aberto: prévia com título animado, linha do tempo com quatro clipes, transições e trilha de áudio',
         stack: ['JavaScript', 'WebGL2', 'WebCodecs', 'FFmpeg.wasm', 'Tauri', 'Rust', 'FFmpeg', 'Real-ESRGAN', 'MCP'],
-        problem: { label: 'A ideia', text: 'Editores profissionais são pesados e caros; os de navegador são limitados. O Lumen Cut usa o melhor de cada lado: no navegador, WebGL2 e WebCodecs põem a GPU para compor e codificar; no desktop (Tauri + Rust), o FFmpeg nativo exporta sem limite de memória, com todos os núcleos ou o codificador da placa. São cerca de 12.700 linhas de JavaScript sem nenhuma etapa de build.' },
+        problem: { label: 'A ideia', text: 'Editores profissionais são pesados e caros; os de navegador são limitados. O Tesseract Film Editor usa o melhor de cada lado: no navegador, WebGL2 e WebCodecs põem a GPU para compor e codificar; no desktop (Tauri + Rust), o FFmpeg nativo exporta sem limite de memória, com todos os núcleos ou o codificador da placa. São cerca de 12.700 linhas de JavaScript sem nenhuma etapa de build.' },
         list: { label: 'O que ele faz', items: [
             ['Edição automática', 'Claude, GPT ou modelos locais (LM Studio, Ollama) editam o projeto com 20 ferramentas, em até 40 passos, desfeitos com um único Ctrl+Z.'],
             ['Servidor MCP', 'Agentes externos como Claude Code, Claude Desktop e Cursor editam a linha do tempo.'],
@@ -188,14 +220,16 @@ const spotlights = [
     },
     {
         id: 'ultra-upscale',
-        title: 'Ultra Upscale',
-        titleHtml: 'Ultra <em>Upscale</em>',
+        title: 'Tesseract Photo Editor',
+        titleHtml: 'Tesseract <em>Photo</em> Editor',
+        app: 'tesseract-photo-editor',
+        aka: 'Ultra Upscale',
         kicker: 'Estúdio fotográfico com IA · 100% local',
         lead: 'Lightroom, Photoshop, Topaz e um diagramador de álbuns num só programa, rodando no seu PC, em qualquer GPU ou só na CPU, sem nuvem e sem assinatura.',
         shot: 'assets/shots/ultra-upscale.webp',
-        shotAlt: 'IA Studio do Ultra Upscale com a Auto-Mágica e as receitas prontas de upscale e restauração',
+        shotAlt: 'IA Studio do Tesseract Photo Editor com a Auto-Mágica e as receitas prontas de upscale e restauração',
         stack: ['Python', 'PyTorch', 'FastAPI', 'diffusers', 'spandrel', 'ONNX', 'C#', 'HTML/CSS/JS'],
-        problem: { label: 'A ideia', text: 'Quem trabalha com foto paga várias assinaturas e manda as imagens para a nuvem. O Ultra Upscale junta o fluxo inteiro (catalogar, revelar, editar, restaurar e diagramar) num app local, só com modelos de IA abertos, e tem instalador próprio que detecta a GPU e baixa o PyTorch certo.' },
+        problem: { label: 'A ideia', text: 'Quem trabalha com foto paga várias assinaturas e manda as imagens para a nuvem. O Tesseract Photo Editor junta o fluxo inteiro (catalogar, revelar, editar, restaurar e diagramar) num app local, só com modelos de IA abertos, e tem instalador próprio que detecta a GPU e baixa o PyTorch certo.' },
         list: { label: '5 módulos', items: [
             ['Biblioteca', 'Catálogo não destrutivo com RAW (ARW, CR3, NEF, DNG…), estrelas, bandeiras e os atalhos do Lightroom.'],
             ['Revelar', 'Ajustes na GPU em ~130 ms por prévia: curvas, HSL, gradação de cores, ruído, recorte e predefinições.'],
@@ -223,15 +257,19 @@ const spotlights = [
 // Arquivo completo: lista filtrável por `cat` (web, jogos, backend, java, ia).
 // `demo` só quando há deploy no ar; `shot` mostra a prévia ao passar o mouse.
 // Sem `repo`, a linha mostra "Privado" no lugar do link para o código.
+// Com `app`, a linha mostra o ícone e o link "Baixar", que baixa só o launcher (nunca o programa).
 const projects = [
-    { year: 2026, title: 'Projetista', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato que o Claude opera pelo MCP.', repo: GH + 'Projetista', shot: 'assets/videos/projetista.webp' },
+    { year: 2026, title: 'Tesseract Studio', lang: 'JavaScript', stack: ['Electron', 'React', 'Vite'], cat: ['web'], desc: 'Launcher que instala, atualiza e desinstala todos os programas da Tesseract Studio.', app: 'tesseract-studio' },
+    { year: 2026, title: 'Tesseract CAD', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato que o Claude opera pelo MCP. Antes Projetista.', repo: GH + 'Projetista', shot: 'assets/videos/projetista.webp', app: 'tesseract-cad' },
+    { year: 2026, title: 'Tesseract Audio Editor', lang: 'JavaScript', stack: ['Electron', 'Web Audio', 'FFmpeg'], cat: ['web'], desc: 'Editor de áudio multipista com DSP próprio, som espacial 3D e 18 formatos.', app: 'tesseract-audio-editor' },
+    { year: 2026, title: 'Tesseract Music', lang: 'JavaScript', stack: ['Electron', 'Web Audio'], cat: ['web'], desc: 'Academia de música com 8 instrumentos, 96 aulas e feedback pelo microfone. Antes Tonalis.', app: 'tesseract-music' },
     { year: 2026, title: 'Social Hub', lang: 'TypeScript', stack: ['Electron', 'Capacitor', 'IA'], cat: ['web', 'ia'], desc: 'Gerencia, analisa e agenda posts em 6 redes, com assistente de IA e MCP.', repo: GH + 'Social-Midia' },
-    { year: 2026, title: 'Max Downloader', lang: 'JavaScript', stack: ['Python', 'yt-dlp', 'FFmpeg'], cat: ['web'], desc: 'Baixa vídeo ou áudio de 1.800+ sites, até 8K, com interface no estilo macOS.', repo: GH + 'Max-Downloader' },
+    { year: 2026, title: 'Tesseract Downloader', lang: 'Python', stack: ['yt-dlp', 'FFmpeg', 'pywebview'], cat: ['web'], desc: 'Baixa vídeo ou áudio de 1.800+ sites, até 8K, com interface no estilo macOS. Antes Max Downloader.', repo: GH + 'Max-Downloader', app: 'tesseract-downloader' },
     { year: 2026, title: 'E OS', lang: 'Shell', stack: ['Debian', 'QML', 'Docker'], cat: ['backend'], desc: 'Sistema operacional leve baseado em Linux, com interface própria e instalador.', repo: GH + 'E-OS', shot: 'assets/shots/e-os.webp' },
     { year: 2026, title: 'New Craft', lang: 'GDScript', stack: ['Godot 4', 'Compute shaders'], cat: ['jogos'], desc: 'Mundo aberto em voxels com terreno até 32 km, clima e tudo gerado por código.', repo: GH + 'New-Craft' },
-    { year: 2026, title: 'Lumen Cut', lang: 'JavaScript', stack: ['Tauri', 'WebGL2', 'IA'], cat: ['web', 'ia'], desc: 'Editor de vídeo com edição automática por IA e servidor MCP.', shot: 'assets/shots/lumen-cut.webp' },
-    { year: 2026, title: 'Ultra Upscale', lang: 'Python', stack: ['PyTorch', 'FastAPI'], cat: ['ia'], desc: 'Estúdio fotográfico local com 26 upscalers e IA generativa.', shot: 'assets/shots/ultra-upscale.webp' },
-    { year: 2026, title: 'Terra Viva', lang: 'Vue', stack: ['WebGL', 'globe.gl', 'Leaflet'], cat: ['web'], desc: 'Monitoramento climático global com satélites, INPE e índice de risco.', demo: 'https://monitoramento-climatico.vercel.app', shot: 'assets/shots/terra-viva.webp' },
+    { year: 2026, title: 'Tesseract Film Editor', lang: 'JavaScript', stack: ['Tauri', 'WebGL2', 'IA'], cat: ['web', 'ia'], desc: 'Editor de vídeo com edição automática por IA e servidor MCP. Antes Lumen Cut.', shot: 'assets/shots/lumen-cut.webp', app: 'tesseract-film-editor' },
+    { year: 2026, title: 'Tesseract Photo Editor', lang: 'Python', stack: ['PyTorch', 'FastAPI'], cat: ['ia'], desc: 'Estúdio fotográfico local com 26 upscalers e IA generativa. Antes Ultra Upscale.', shot: 'assets/shots/ultra-upscale.webp', app: 'tesseract-photo-editor' },
+    { year: 2026, title: 'Tesseract Climatic Monitoring', lang: 'Vue', stack: ['WebGL', 'globe.gl', 'Leaflet'], cat: ['web'], desc: 'Monitoramento climático global com satélites, INPE e índice de risco. Antes Terra Viva.', demo: 'https://monitoramento-climatico.vercel.app', shot: 'assets/shots/terra-viva.webp', app: 'tesseract-climatic' },
     { year: 2026, title: 'Pokédex', lang: 'JavaScript', stack: ['React 19', 'Vite'], cat: ['web'], desc: 'Os 1025 Pokémon com filtros, favoritos e evoluções.', demo: 'https://pocket-monsters-frontend.vercel.app', repo: GH + 'pocket-monsters-frontend', shot: 'assets/shots/pokedex.webp' },
     { year: 2026, title: 'Fábrica de Vídeos', lang: 'Python', stack: ['IA', 'MoviePy'], cat: ['ia'], desc: 'Agentes de IA que roteirizam, narram e editam vídeos.', repo: GH + 'fabrica-de-videos' },
     { year: 2026, title: 'NPC AI Mod', lang: 'Java', stack: ['Fabric'], cat: ['java', 'jogos', 'ia'], desc: 'NPC com inteligência própria no Minecraft.', repo: GH + 'NPC-AI-mine' },
@@ -317,12 +355,20 @@ const ARTS = {
         </div>`,
 };
 
+// Botão de download dos programas Tesseract: sempre baixa o launcher.
+function launcherButton(p, cls) {
+    if (!p.app) return '';
+    const label = p.app === 'tesseract-studio' ? 'Baixar' : (cls ? 'Baixar pelo Tesseract Studio' : 'Baixar');
+    return `<a href="#tesseract" class="${cls ? cls + ' btn-download' : 'dl'}" data-launcher="${p.app}">${label} <span aria-hidden="true">↓</span></a>`;
+}
+
 function linksFor(p, cls = '') {
+    const dl = launcherButton(p, cls);
     const demo = p.demo ? `<a href="${p.demo}" class="${cls ? cls + ' btn-primary' : 'demo'}" target="_blank" rel="noopener">${cls ? 'Ver online' : 'Online'} ↗</a>` : '';
     const repo = p.repo
         ? `<a href="${p.repo}" class="${cls ? cls + ' btn-ghost' : ''}" target="_blank" rel="noopener">Código</a>`
-        : `<span class="private ${cls ? 'private-lg' : ''}" title="Repositório privado">Privado</span>`;
-    return demo + repo;
+        : (p.app ? '' : `<span class="private ${cls ? 'private-lg' : ''}" title="Repositório privado">Privado</span>`);
+    return dl + demo + repo;
 }
 
 // Vídeo institucional: toca sem som e em loop quando aparece na tela (setupVideos);
@@ -361,9 +407,10 @@ function renderSpotlights() {
             <div class="spot-tags mono">
                 <span class="badge mono spot-badge">Em foco · ${String(i + 1).padStart(2, '0')}/${String(spotlights.length).padStart(2, '0')}</span>
                 ${s.live ? '<span class="badge mono live">No ar</span>' : '<span class="badge mono">App desktop</span>'}
-                <span class="muted">${esc(s.kicker)}</span>
+                ${s.app ? '<span class="badge mono ts-badge">Tesseract Studio</span>' : ''}
+                <span class="muted">${esc(s.kicker)}${s.aka ? ` · antes ${esc(s.aka)}` : ''}</span>
             </div>
-            <h3 class="spot-title">${s.titleHtml}</h3>
+            <h3 class="spot-title ${s.title.length > 16 ? 'spot-title-long' : ''}">${s.app ? `<img class="spot-icon" src="assets/icons/${s.app}.webp" alt="" width="72" height="72">` : ''}${s.titleHtml}</h3>
             <p class="spot-lead">${esc(s.lead)}</p>
             <div class="case-links">${linksFor(s, 'btn')}</div>
         </div>
@@ -436,7 +483,7 @@ function renderProjects(filter) {
         <div class="row project" role="row" style="animation-delay:${i * 30}ms" ${p.shot ? `data-shot="${p.shot}"` : ''}>
             <span class="year mono" role="cell">${p.year}</span>
             <div role="cell">
-                <h3>${esc(p.title)}${p.demo ? '<span class="live-dot" title="No ar"></span>' : ''}</h3>
+                <h3>${p.app ? `<img class="row-icon" src="assets/icons/${p.app}.webp" alt="" width="22" height="22">` : ''}${esc(p.title)}${p.demo ? '<span class="live-dot" title="No ar"></span>' : ''}</h3>
                 <p>${esc(p.desc)}</p>
             </div>
             <div class="stack-list hide-md" role="cell">
@@ -663,6 +710,74 @@ function setupStats() {
         .catch(() => {});
 }
 
+/* ---------- Tesseract Studio ---------- */
+// Sistema do visitante, para oferecer o instalador certo do launcher.
+function detectOS() {
+    const ua = navigator.userAgent || '';
+    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (/android|iphone|ipad|ipod/i.test(ua)) return 'mobile';
+    if (/win/i.test(plat) || /windows/i.test(ua)) return 'windows';
+    if (/mac/i.test(plat) || /mac os x/i.test(ua)) return 'mac';
+    if (/linux/i.test(plat) || /linux|x11/i.test(ua)) return 'appimage';
+    return 'unknown';
+}
+
+// Baixa o launcher para o sistema do visitante. Os programas nunca são baixados direto pelo site.
+function downloadLauncher(appId) {
+    const os = detectOS();
+    const target = LAUNCHER_FILES[os];
+    if (target && target.soon) {
+        goTo('tesseract');
+        toast('A versão para macOS do Tesseract Studio sai em breve.');
+        return;
+    }
+    if (!target) {
+        goTo('tesseract');
+        toast(os === 'mobile' ? 'O Tesseract Studio é para computador: Windows, Linux ou macOS.' : 'Escolha o seu sistema para baixar o Tesseract Studio.');
+        return;
+    }
+    window.location.href = LAUNCHER_DL + target.file;
+    toast(appId && appId !== 'tesseract-studio'
+        ? `Baixando o Tesseract Studio. Instale o ${appName(appId)} por ele.`
+        : 'Baixando o Tesseract Studio.');
+}
+
+function renderTesseract() {
+    const os = detectOS();
+    const order = ['windows', 'mac', 'appimage', 'deb'];
+    const main = LAUNCHER_FILES[os] && !LAUNCHER_FILES[os].soon ? os : 'windows';
+    document.getElementById('tsDownloads').innerHTML = order.map((k) => {
+        const f = LAUNCHER_FILES[k];
+        if (f.soon) return `<span class="ts-dl is-soon" aria-disabled="true"><strong>${esc(f.label)}</strong><small class="mono">${esc(f.note)}</small></span>`;
+        return `<a class="ts-dl ${k === main ? 'is-main' : ''}" href="${LAUNCHER_DL + f.file}" data-os="${k}">
+            <strong>${esc(f.label)}</strong><small class="mono">${esc(f.note)}</small><span aria-hidden="true">↓</span></a>`;
+    }).join('');
+    document.getElementById('tsAllVersions').href = LAUNCHER_RELEASES;
+    document.getElementById('tsApps').innerHTML = tesseractApps.map((a) => `
+        <li class="ts-app">
+            <img src="assets/icons/${a.app}.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+                <h3>${esc(a.name)}</h3>
+                <p>${esc(a.desc)}</p>
+                <small class="mono muted">${esc(a.cat)}${a.aka ? ` · antes ${esc(a.aka)}` : ''}${a.spot ? ` · <a href="#${a.spot}">ver o caso</a>` : ''}</small>
+            </div>
+        </li>`).join('');
+}
+
+// Qualquer botão "Baixar" de programa Tesseract baixa o launcher (e diz por onde instalar).
+function setupLauncherLinks() {
+    document.addEventListener('click', (e) => {
+        const a = e.target.closest('[data-launcher]');
+        if (!a) return;
+        e.preventDefault();
+        downloadLauncher(a.dataset.launcher);
+    });
+    document.getElementById('tsDownloads').addEventListener('click', (e) => {
+        const a = e.target.closest('.ts-dl');
+        if (a) toast('Baixando o Tesseract Studio.');
+    });
+}
+
 /* ---------- toast ---------- */
 let toastTimer;
 function toast(msg) {
@@ -705,6 +820,7 @@ function setupTerminal() {
             '<span class="hl">Comandos disponíveis:</span>\n' +
             '  sobre      quem é o Emerson\n' +
             '  projetos   os destaques\n' +
+            '  tesseract  baixar o launcher dos meus programas\n' +
             '  stack      ferramentas que uso\n' +
             '  contato    como falar comigo\n' +
             '  ls / cd    navegar pelas seções\n' +
@@ -716,10 +832,11 @@ function setupTerminal() {
         projetos: () => print([...spotlights, ...featured].map((p) => `  ${p.demo ? '<span class="ok">●</span>' : '○'} ${p.demo || p.repo ? link(p.demo || p.repo, esc(p.title)) : esc(p.title) + ' (app desktop)'}`).join('\n') + '\n\n<span class="ok">●</span> no ar   ○ código ou app desktop'),
         stack: () => print('<span class="hl">front</span>   HTML, CSS, JavaScript, TypeScript, React, Vue, Tailwind\n<span class="hl">back</span>    Node.js, Express, PHP, SQL, MongoDB\n<span class="hl">extra</span>   Java + Fabric, Python, MoviePy, APIs de IA, Vitest'),
         contato: () => print(`WhatsApp  ${link(WHATSAPP, '(12) 99620-0288')}\nLinkedIn  ${link(LINKEDIN, 'Emerson Gonçalves')}\nGitHub    ${link(GH, '@emersonsg01')}`),
-        ls: () => print('<span class="hl">sobre/  projetos/  arquivo/  trajetoria/  contato/</span>'),
+        tesseract: () => print('<span class="hl">Tesseract Studio</span>: o launcher dos meus programas desktop.\n' + tesseractApps.map((a) => `  ○ ${esc(a.name)}`).join('\n') + `\n\nBaixe o launcher em ${link('#tesseract', 'tesseract/')} e instale os programas por ele.`),
+        ls: () => print('<span class="hl">sobre/  projetos/  tesseract/  arquivo/  trajetoria/  contato/</span>'),
         cd: (arg) => {
             const id = norm(arg || '').replace(/\/$/, '').replace('trajetória', 'trajetoria');
-            if (['sobre', 'projetos', 'arquivo', 'trajetoria', 'contato'].includes(id)) { print(`indo para ${id}/ ...`, 'ok'); setTimeout(() => goTo(id), 250); }
+            if (['sobre', 'projetos', 'tesseract', 'arquivo', 'trajetoria', 'contato'].includes(id)) { print(`indo para ${id}/ ...`, 'ok'); setTimeout(() => goTo(id), 250); }
             else print(`cd: ${esc(arg || '')}: diretório não encontrado. Tente <span class="hl">ls</span>.`);
         },
         tema: () => { toggleTheme(); print(`tema ${document.documentElement.dataset.theme === 'light' ? 'claro' : 'escuro'} ativado`, 'ok'); },
@@ -798,9 +915,11 @@ function setupPalette() {
     const all = [
         { group: 'Navegar', icon: '↓', label: 'Sobre', hint: '01', run: () => goTo('sobre') },
         { group: 'Navegar', icon: '↓', label: 'Projetos em destaque', hint: '02', run: () => goTo('projetos') },
-        { group: 'Navegar', icon: '↓', label: 'Arquivo completo', hint: '03', run: () => goTo('arquivo') },
-        { group: 'Navegar', icon: '↓', label: 'Trajetória', hint: '04', run: () => goTo('trajetoria') },
-        { group: 'Navegar', icon: '↓', label: 'Contato', hint: '05', run: () => goTo('contato') },
+        { group: 'Navegar', icon: '↓', label: 'Tesseract Studio', hint: '03', run: () => goTo('tesseract') },
+        { group: 'Navegar', icon: '↓', label: 'Arquivo completo', hint: '04', run: () => goTo('arquivo') },
+        { group: 'Navegar', icon: '↓', label: 'Trajetória', hint: '05', run: () => goTo('trajetoria') },
+        { group: 'Navegar', icon: '↓', label: 'Contato', hint: '06', run: () => goTo('contato') },
+        { group: 'Ações', icon: '↓', label: 'Baixar o Tesseract Studio', hint: 'launcher', run: () => downloadLauncher() },
         { group: 'Ações', icon: '◐', label: 'Alternar tema claro/escuro', run: toggleTheme },
         { group: 'Ações', icon: '⧉', label: 'Copiar número do WhatsApp', run: copyPhone },
         { group: 'Ações', icon: '↗', label: 'Abrir WhatsApp', run: () => openUrl(WHATSAPP) },
@@ -808,8 +927,9 @@ function setupPalette() {
         { group: 'Ações', icon: '↗', label: 'Abrir GitHub', run: () => openUrl(GH) },
         ...spotlights.map((s) => ({ group: 'Projetos', icon: '★', label: `${s.title} · estudo de caso`, hint: 'em foco', run: () => goTo(s.id) })),
         ...projects.map((p) => ({
-            group: 'Projetos', icon: p.demo ? '●' : '‹›', label: p.title,
-            hint: p.demo ? 'ver online' : 'código', run: () => openUrl(p.demo || p.repo),
+            group: 'Projetos', icon: p.demo ? '●' : p.app ? '↓' : '‹›', label: p.title,
+            hint: p.demo ? 'ver online' : p.repo ? 'código' : p.app ? 'baixar pelo launcher' : 'privado',
+            run: () => (p.demo || p.repo ? openUrl(p.demo || p.repo) : p.app ? downloadLauncher(p.app) : goTo('arquivo')),
         })),
     ];
 
@@ -870,6 +990,8 @@ function setupPalette() {
 document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 renderSpotlights();
+renderTesseract();
+setupLauncherLinks();
 renderFeatured();
 renderProjects('todos');
 renderLangs();

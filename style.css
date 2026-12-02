@@ -760,3 +760,68 @@ kbd { font-family: var(--mono); font-size: 0.8em; padding: 1px 6px; border: 1px 
     .reveal { opacity: 1; transform: none; }
     .marquee-track { animation: none; }
 }
+
+/* =========================================================
+   Tesseract Studio (launcher e programas)
+   ========================================================= */
+.spot-title-long { font-size: clamp(2.4rem, 5.6vw, 4.6rem); }
+.spot-icon { display: block; width: 72px; height: 72px; border-radius: 18px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.ts-badge { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
+.btn-download { border-color: var(--accent); color: var(--accent); }
+.btn-download:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.row-icon { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.row-links a.dl { border-color: var(--accent); color: var(--accent); }
+.row-links a.dl:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.ts { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+.ts-launcher {
+    position: sticky; top: 100px;
+    display: flex; flex-direction: column; gap: 20px;
+    padding: 32px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line);
+}
+.ts-brand { display: flex; align-items: center; gap: 16px; }
+.ts-brand img { border-radius: 18px; box-shadow: var(--shadow); }
+.ts-brand h3 { font-size: 2rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; margin-top: 4px; }
+.ts-launcher > p { color: var(--muted); }
+.ts-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ts-dl {
+    position: relative; display: flex; flex-direction: column; gap: 2px;
+    padding: 14px 40px 14px 16px; border-radius: 14px;
+    border: 1px solid var(--line-2); color: var(--text); text-decoration: none;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease);
+}
+.ts-dl strong { font-weight: 500; }
+.ts-dl small { color: var(--muted); font-size: 0.68rem; }
+.ts-dl span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.ts-dl:hover { border-color: var(--text); transform: translateY(-2px); }
+.ts-dl.is-main { grid-column: 1 / -1; background: var(--text); color: var(--bg); border-color: var(--text); padding-block: 18px; }
+.ts-dl.is-main small, .ts-dl.is-main span { color: inherit; opacity: 0.7; }
+.ts-dl.is-main:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ts-note { font-size: 0.7rem; line-height: 1.7; }
+.ts-note a { color: var(--accent); }
+
+.ts-apps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ts-app {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 18px; border-radius: 18px;
+    background: var(--surface); border: 1px solid var(--line);
+    transition: border-color 0.3s;
+}
+.ts-app:hover { border-color: var(--line-2); }
+.ts-app img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+.ts-app h3 { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+.ts-app p { color: var(--muted); font-size: 0.88rem; line-height: 1.5; margin: 4px 0 6px; }
+.ts-app small { font-size: 0.66rem; }
+.ts-app small a { color: var(--accent); }
+
+@media (max-width: 960px) {
+    .ts { grid-template-columns: 1fr; }
+    .ts-launcher { position: static; }
+}
+@media (max-width: 720px) {
+    .ts-apps, .ts-downloads { grid-template-columns: 1fr; }
+    .ts-launcher { padding: 24px; }
+}
+.ts-dl.is-soon { opacity: 0.55; cursor: default; border-style: dashed; }
+.ts-dl.is-soon:hover { transform: none; border-color: var(--line-2); }

@@ -20,6 +20,13 @@ It is plain static HTML, CSS and vanilla JS. There is no build step, package man
   - Also: the terminal commands (`commands` in `setupTerminal`), the Ctrl/⌘+K palette entries (`all` in `setupPalette`), the interactive dot field on a fixed `<canvas>`, the São Paulo clock, theme toggle (saved in `localStorage`), nav scroll-spy and `.reveal` animations.
 - `style.css`: design tokens are CSS variables on `:root` (dark) and `:root[data-theme="light"]`. Fonts are Geist, Geist Mono and Instrument Serif (italic `<em>` is the accent style). Breakpoints are at 960px and 720px. Any element with `.reveal` starts invisible until the IntersectionObserver adds `.visible`. Case covers (`.case-visual`) stay dark in both themes on purpose.
 
+## Tesseract Studio
+
+- The desktop programs (Tesseract Audio Editor, Film Editor, Photo Editor, CAD, Climatic Monitoring, Music and Downloader) are installed **only through the Tesseract Studio launcher**. Every "Baixar" button on the site downloads the launcher, never a program. Do not add direct program download links.
+- `#tesseract` (section 03) lists the programs from `tesseractApps` and the launcher downloads from `LAUNCHER_FILES`. Files come from the public repo `emersonsg01/tesseract-studio-releases` through `releases/latest/download/<file>`, with fixed file names, so new launcher versions need no site change. Set `soon: true` on a platform while it has no installer published (macOS for now).
+- Projects with `app` (spotlights and archive rows) get the program icon from `assets/icons/<app>.webp` and the launcher button (`launcherButton`, handled by `setupLauncherLinks` → `downloadLauncher`, which picks the installer by OS). `aka` shows the old name. Spotlight ids keep the old names (`terra-viva`, `projetista`, `lumen-cut`, `ultra-upscale`) so existing links keep working.
+- Icons are 256 px WebP copies of the launcher catalog icons (`F:\codigos\tesseract-laucher\public\icons`). Update both when an icon changes.
+
 ## Things to know
 
 - The hero stats are in `index.html`. The repo count is fetched live from the GitHub API and falls back to the hardcoded number; "projetos no ar" (9) must be updated by hand.
