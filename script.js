@@ -25,7 +25,6 @@ const tesseractApps = [
     { app: 'tesseract-music', name: 'Tesseract Music', cat: 'Educação', aka: 'Tonalis', desc: 'Academia de música com 8 instrumentos, 96 aulas, afinador e metrônomo.' },
     { app: 'tesseract-downloader', name: 'Tesseract Downloader', cat: 'Utilitários', aka: 'Max Downloader', desc: 'Baixa vídeo ou áudio de mais de 1.800 sites, até 8K.' },
 ];
-const appName = (id) => (tesseractApps.find((a) => a.app === id) || {}).name || 'programa';
 
 const LANG_COLORS = {
     JavaScript: '#f1e05a',
@@ -355,11 +354,11 @@ const ARTS = {
         </div>`,
 };
 
-// Botão de download dos programas Tesseract: sempre baixa o launcher.
+// O único download do site é o do launcher (linha "Tesseract Studio" do arquivo e seção #tesseract).
+// Os programas não têm botão de download: eles são instalados pelo launcher.
 function launcherButton(p, cls) {
-    if (!p.app) return '';
-    const label = p.app === 'tesseract-studio' ? 'Baixar' : (cls ? 'Baixar pelo Tesseract Studio' : 'Baixar');
-    return `<a href="#tesseract" class="${cls ? cls + ' btn-download' : 'dl'}" data-launcher="${p.app}">${label} <span aria-hidden="true">↓</span></a>`;
+    if (p.app !== 'tesseract-studio') return '';
+    return `<a href="#tesseract" class="${cls ? cls + ' btn-download' : 'dl'}" data-launcher="${p.app}">Baixar <span aria-hidden="true">↓</span></a>`;
 }
 
 function linksFor(p, cls = '') {
@@ -367,7 +366,7 @@ function linksFor(p, cls = '') {
     const demo = p.demo ? `<a href="${p.demo}" class="${cls ? cls + ' btn-primary' : 'demo'}" target="_blank" rel="noopener">${cls ? 'Ver online' : 'Online'} ↗</a>` : '';
     const repo = p.repo
         ? `<a href="${p.repo}" class="${cls ? cls + ' btn-ghost' : ''}" target="_blank" rel="noopener">Código</a>`
-        : (p.app ? '' : `<span class="private ${cls ? 'private-lg' : ''}" title="Repositório privado">Privado</span>`);
+        : (dl ? '' : `<span class="private ${cls ? 'private-lg' : ''}" title="Repositório privado">Privado</span>`);
     return dl + demo + repo;
 }
 
@@ -723,7 +722,7 @@ function detectOS() {
 }
 
 // Baixa o launcher para o sistema do visitante. Os programas nunca são baixados direto pelo site.
-function downloadLauncher(appId) {
+function downloadLauncher() {
     const os = detectOS();
     const target = LAUNCHER_FILES[os];
     if (target && target.soon) {
@@ -737,9 +736,7 @@ function downloadLauncher(appId) {
         return;
     }
     window.location.href = LAUNCHER_DL + target.file;
-    toast(appId && appId !== 'tesseract-studio'
-        ? `Baixando o Tesseract Studio. Instale o ${appName(appId)} por ele.`
-        : 'Baixando o Tesseract Studio.');
+    toast('Baixando o Tesseract Studio.');
 }
 
 function renderTesseract() {
@@ -770,7 +767,7 @@ function setupLauncherLinks() {
         const a = e.target.closest('[data-launcher]');
         if (!a) return;
         e.preventDefault();
-        downloadLauncher(a.dataset.launcher);
+        downloadLauncher();
     });
     document.getElementById('tsDownloads').addEventListener('click', (e) => {
         const a = e.target.closest('.ts-dl');
@@ -928,8 +925,8 @@ function setupPalette() {
         ...spotlights.map((s) => ({ group: 'Projetos', icon: '★', label: `${s.title} · estudo de caso`, hint: 'em foco', run: () => goTo(s.id) })),
         ...projects.map((p) => ({
             group: 'Projetos', icon: p.demo ? '●' : p.app ? '↓' : '‹›', label: p.title,
-            hint: p.demo ? 'ver online' : p.repo ? 'código' : p.app ? 'baixar pelo launcher' : 'privado',
-            run: () => (p.demo || p.repo ? openUrl(p.demo || p.repo) : p.app ? downloadLauncher(p.app) : goTo('arquivo')),
+            hint: p.demo ? 'ver online' : p.repo ? 'código' : p.app ? 'no Tesseract Studio' : 'privado',
+            run: () => (p.demo || p.repo ? openUrl(p.demo || p.repo) : p.app ? goTo('tesseract') : goTo('arquivo')),
         })),
     ];
 
