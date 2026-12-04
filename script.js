@@ -18,7 +18,7 @@ const LAUNCHER_FILES = {
 // `spot` liga ao estudo de caso, quando existe; `aka` é o nome antigo.
 const tesseractApps = [
     { app: 'tesseract-audio-editor', name: 'Tesseract Audio Editor', cat: 'Áudio', desc: 'Editor multipista com 28 efeitos, som espacial 3D até 9.1.6 e exportação em 18 formatos.' },
-    { app: 'equalizerx', name: 'EqualizerX', cat: 'Áudio', desc: 'Equalização, efeitos e roteamento: uma fonte de áudio em várias saídas, cada uma com EQ de 16 bandas, áudio espacial e VST3.' },
+    { app: 'tesseract-equalizer', name: 'Tesseract Equalizer', cat: 'Áudio', aka: 'EqualizerX', desc: 'Equalização, efeitos e roteamento: uma fonte de áudio em várias saídas, cada uma com EQ de 16 bandas, áudio espacial e VST3.' },
     { app: 'tesseract-film-editor', name: 'Tesseract Film Editor', cat: 'Vídeo', aka: 'Lumen Cut', spot: 'lumen-cut', desc: 'Editor de vídeo com edição automática por IA, efeitos na GPU e FFmpeg nativo.' },
     { app: 'tesseract-photo-editor', name: 'Tesseract Photo Editor', cat: 'Imagem', aka: 'Ultra Upscale', spot: 'ultra-upscale', desc: 'Estúdio fotográfico com IA, 100% local: biblioteca, revelação, camadas e álbuns.' },
     { app: 'tesseract-cad', name: 'Tesseract CAD', cat: 'CAD', aka: 'Projetista', spot: 'projetista', desc: 'CAD paramétrico com OpenCascade, GPU e servidor MCP para o Claude.' },
@@ -262,7 +262,7 @@ const projects = [
     { year: 2026, title: 'Tesseract Studio', lang: 'JavaScript', stack: ['Electron', 'React', 'Vite'], cat: ['web'], desc: 'Launcher que instala, atualiza e desinstala todos os programas da Tesseract Studio.', app: 'tesseract-studio' },
     { year: 2026, title: 'Tesseract CAD', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato que o Claude opera pelo MCP. Antes Projetista.', shot: 'assets/videos/projetista.webp', app: 'tesseract-cad' },
     { year: 2026, title: 'Tesseract Audio Editor', lang: 'JavaScript', stack: ['Electron', 'Web Audio', 'FFmpeg'], cat: ['web'], desc: 'Editor de áudio multipista com DSP próprio, som espacial 3D e 18 formatos.', app: 'tesseract-audio-editor' },
-    { year: 2026, title: 'EqualizerX', lang: 'C++', stack: ['Qt 6', 'WASAPI', 'VST3'], cat: ['backend'], desc: 'Equalização e roteamento de áudio: uma fonte em várias saídas, cada uma com EQ de 16 bandas, áudio espacial e plugins VST3.', app: 'equalizerx' },
+    { year: 2026, title: 'Tesseract Equalizer', lang: 'C++', stack: ['Qt 6', 'WASAPI', 'VST3'], cat: ['backend'], desc: 'Equalização e roteamento de áudio: uma fonte em várias saídas, cada uma com EQ de 16 bandas, áudio espacial e plugins VST3. Antes EqualizerX.', app: 'tesseract-equalizer' },
     { year: 2026, title: 'Tesseract Music', lang: 'JavaScript', stack: ['Electron', 'Web Audio'], cat: ['web'], desc: 'Academia de música com 8 instrumentos, 96 aulas e feedback pelo microfone. Antes Tonalis.', app: 'tesseract-music' },
     { year: 2026, title: 'Social Hub', lang: 'TypeScript', stack: ['Electron', 'Capacitor', 'IA'], cat: ['web', 'ia'], desc: 'Gerencia, analisa e agenda posts em 6 redes, com assistente de IA e MCP.', repo: GH + 'Social-Midia' },
     { year: 2026, title: 'Tesseract Downloader', lang: 'Python', stack: ['yt-dlp', 'FFmpeg', 'pywebview'], cat: ['web'], desc: 'Baixa vídeo ou áudio de 1.800+ sites, até 8K, com interface no estilo macOS. Antes Max Downloader.', app: 'tesseract-downloader' },
