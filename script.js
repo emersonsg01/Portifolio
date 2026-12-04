@@ -10,8 +10,8 @@ const LAUNCHER_FILES = {
     windows: { file: 'Tesseract-Studio-Setup.exe', label: 'Windows', note: 'Windows 10 e 11 · 64 bits' },
     appimage: { file: 'Tesseract-Studio.AppImage', label: 'Linux', note: 'AppImage · qualquer distribuição' },
     deb: { file: 'Tesseract-Studio.deb', label: 'Debian / Ubuntu', note: 'pacote .deb' },
-    // soon: true enquanto não houver instalador publicado (o build do macOS ainda não saiu).
-    mac: { file: 'Tesseract-Studio.dmg', label: 'macOS', note: 'em breve', soon: true },
+    // Use soon: true numa plataforma enquanto ela não tiver instalador publicado.
+    mac: { file: 'Tesseract-Studio.dmg', label: 'macOS', note: 'Apple Silicon' },
 };
 
 // Programas da Tesseract Studio (mesmos ids e ícones do catálogo do launcher).
