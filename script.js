@@ -16,15 +16,16 @@ const LAUNCHER_FILES = {
 
 // Programas da Tesseract Studio (mesmos ids e ícones do catálogo do launcher).
 // `spot` liga ao estudo de caso, quando existe; `aka` é o nome antigo.
+// `version` é a versão atual no catálogo do launcher (catalog/catalog.json); atualize junto.
 const tesseractApps = [
-    { app: 'tesseract-audio-editor', name: 'Tesseract Audio Editor', cat: 'Áudio', desc: 'Editor multipista com 28 efeitos, som espacial 3D até 9.1.6 e exportação em 18 formatos.' },
-    { app: 'tesseract-equalizer', name: 'Tesseract Equalizer', cat: 'Áudio', aka: 'EqualizerX', desc: 'Equalização, efeitos e roteamento: uma fonte de áudio em várias saídas, cada uma com EQ de 16 bandas, áudio espacial e VST3.' },
-    { app: 'tesseract-film-editor', name: 'Tesseract Film Editor', cat: 'Vídeo', aka: 'Lumen Cut', spot: 'lumen-cut', desc: 'Editor de vídeo com edição automática por IA, efeitos na GPU e FFmpeg nativo.' },
-    { app: 'tesseract-photo-editor', name: 'Tesseract Photo Editor', cat: 'Imagem', aka: 'Ultra Upscale', spot: 'ultra-upscale', desc: 'Estúdio fotográfico com IA, 100% local: biblioteca, revelação, camadas e álbuns.' },
-    { app: 'tesseract-cad', name: 'Tesseract CAD', cat: 'CAD', aka: 'Projetista', spot: 'projetista', desc: 'CAD paramétrico com OpenCascade, GPU e servidor MCP para o Claude.' },
-    { app: 'tesseract-climatic', name: 'Tesseract Climatic Monitoring', cat: 'Ciência', aka: 'Terra Viva', spot: 'terra-viva', desc: 'O clima do planeta em tempo real, com satélites, aeronaves e alarmes.' },
-    { app: 'tesseract-music', name: 'Tesseract Music', cat: 'Educação', aka: 'Tonalis', desc: 'Academia de música com 8 instrumentos, 96 aulas, afinador e metrônomo.' },
-    { app: 'tesseract-downloader', name: 'Tesseract Downloader', cat: 'Utilitários', aka: 'Max Downloader', desc: 'Baixa vídeo ou áudio de mais de 1.800 sites, até 8K.' },
+    { app: 'tesseract-audio-editor', version: '2.1.2', name: 'Tesseract Audio Editor', cat: 'Áudio', desc: 'Editor multipista com 28 efeitos, som espacial 3D até 9.1.6 e exportação em 18 formatos.' },
+    { app: 'tesseract-equalizer', version: '0.1.0', name: 'Tesseract Equalizer', cat: 'Áudio', aka: 'EqualizerX', desc: 'Equalização, efeitos e roteamento: uma fonte de áudio em várias saídas, cada uma com EQ de 16 bandas, áudio espacial e VST3.' },
+    { app: 'tesseract-film-editor', version: '0.2.0', name: 'Tesseract Film Editor', cat: 'Vídeo', aka: 'Lumen Cut', spot: 'lumen-cut', desc: 'Editor de vídeo com edição automática por IA, efeitos na GPU e FFmpeg nativo.' },
+    { app: 'tesseract-photo-editor', version: '2.1.0', name: 'Tesseract Photo Editor', cat: 'Imagem', aka: 'Ultra Upscale', spot: 'ultra-upscale', desc: 'Estúdio fotográfico com IA, 100% local: biblioteca, revelação, camadas e álbuns.' },
+    { app: 'tesseract-cad', version: '1.4.0', name: 'Tesseract CAD', cat: 'CAD', aka: 'Projetista', spot: 'projetista', desc: 'CAD paramétrico com OpenCascade, montagem, simulação de tensão e servidor MCP para o Claude.' },
+    { app: 'tesseract-climatic', version: '1.1.0', name: 'Tesseract Climatic Monitoring', cat: 'Ciência', aka: 'Terra Viva', spot: 'terra-viva', desc: 'O clima do planeta em tempo real, com satélites, aeronaves e alarmes.' },
+    { app: 'tesseract-music', version: '1.2.0', name: 'Tesseract Music', cat: 'Educação', aka: 'Tonalis', desc: 'Academia de música com 8 instrumentos, 96 aulas, afinador e metrônomo.' },
+    { app: 'tesseract-downloader', version: '2.0.0', name: 'Tesseract Downloader', cat: 'Utilitários', aka: 'Max Downloader', desc: 'Baixa vídeo ou áudio de mais de 1.800 sites, até 8K.' },
 ];
 
 const LANG_COLORS = {
@@ -127,11 +128,12 @@ const spotlights = [
         demo: 'https://monitoramento-climatico.vercel.app',
         stack: ['Vue 2', 'Vuetify', 'globe.gl', 'three.js', 'WebGL', 'Leaflet', 'axios'],
         problem: { label: 'O problema', text: 'Os dados sobre o clima existem, mas estão espalhados: queimadas no INPE, sismos no USGS, imagens de satélite na NASA, previsão em outro serviço. Cada fonte mostra só uma parte. O Tesseract Climatic Monitoring junta todas num lugar e, mais importante, cruza umas com as outras.' },
-        list: { label: '5 telas', items: [
-            ['Planeta', 'Globo 3D com queimadas, desmatamento, sismos, ciclones, vento, satélites em órbita, aeronaves ao vivo e ~12 mil câmeras pelo mundo.'],
+        list: { label: '6 telas', items: [
+            ['Planeta', 'Globo 3D com queimadas, desmatamento, sismos, ciclones, vento, raios, satélites em órbita, lançamentos espaciais e aeronaves ao vivo.'],
             ['Ao vivo', 'A Terra inteira fotografada a 1,5 milhão de km pela câmera EPIC, da NASA.'],
-            ['Análise', 'Índice de risco de 0 a 100 para qualquer ponto do planeta, câmeras próximas e passagens da ISS sobre o local.'],
-            ['Radar', 'Radar de chuva animado sobre mapa escuro ou satélite.'],
+            ['Análise', 'Índice de risco de 0 a 100 para qualquer ponto do planeta e passagens visíveis da ISS e da Tiangong.'],
+            ['Radar', 'Radar de chuva animado, imagem de satélite de 30 m e rotas com o tempo previsto no destino.'],
+            ['Alarmes', 'Notificação, som e aviso quando surge perigo onde você está (GPS) ou no local escolhido.'],
             ['Alertas', 'Feed global por gravidade e 16 cidades monitoradas, ordenadas por risco.'],
         ] },
         risk: ['Térmica', 'Chuva', 'Vento', 'UV', 'Qualidade do ar', 'Queimadas', 'Sismos', 'Eventos naturais', 'Clima espacial'],
@@ -141,7 +143,7 @@ const spotlights = [
             ['danger', 'Ciclone se aproximando', 'Compara as duas últimas posições da trajetória para saber se ele chega ou se afasta.', 'NASA EONET'],
             ['info', 'Chance de aurora', 'Índice Kp alto o bastante para a sua latitude, com a cobertura de nuvens prevista.', 'NOAA SWPC · Open-Meteo'],
         ] },
-        chips: { label: '22 fontes abertas · 0 chaves de API', items: ['INPE Queimadas', 'INPE DETER', 'NASA GIBS', 'NASA EPIC', 'NASA EONET', 'NASA CMR', 'NOAA STAR', 'NOAA SWPC', 'NOAA GFS', 'NOAA NHC', 'NOAA nowCOAST', 'USGS', 'NIFC', 'Open-Meteo', 'RainViewer', 'CelesTrak', 'Launch Library 2', 'Radio Browser', 'adsb.fi', 'OpenStreetMap', 'Esri', 'BigDataCloud'] },
+        chips: { label: '25 fontes abertas · 0 chaves de API', items: ['INPE Queimadas', 'INPE DETER', 'NASA GIBS', 'NASA EPIC', 'NASA EONET', 'NASA CMR', 'NOAA STAR', 'NOAA SWPC', 'NOAA GFS', 'NOAA NHC', 'NOAA nowCOAST', 'USGS', 'NIFC', 'Open-Meteo', 'RainViewer', 'CelesTrak', 'Launch Library 2', 'Radio Browser', 'OSRM', 'Esri Physical', 'Esri Imagery', 'Photon', 'adsb.fi', 'adsbdb', 'BigDataCloud'] },
         metrics: { label: 'Desempenho · antes → depois da otimização', rows: [
             ['FPS do globo', '15', '120'],
             ['Chamadas de desenho', '3.803', '~500'],
@@ -164,9 +166,10 @@ const spotlights = [
         list: { label: 'O que ele faz', items: [
             ['Esboço com restrições', 'Solver com 17 tipos de restrição, cotas por expressão (como L/2) e indicação de graus de liberdade.'],
             ['31 recursos de modelagem', 'Extrusão, revolução, loft, varredura, filetes, casca, furos ISO M2–M24, padrões e booleanas.'],
-            ['Claude modela pelo MCP', '13 ferramentas para criar, medir, analisar, otimizar e exportar. Com o app aberto, os renders saem da sua GPU.'],
+            ['Claude modela pelo MCP', '16 ferramentas para criar, importar, medir, analisar, otimizar e exportar. Com o app aberto, os renders saem da sua GPU.'],
+            ['Montagem e simulação', 'Articulações, estudo de movimento com colisões e análise de tensão por elementos finitos (von Mises e fator de segurança).'],
             ['Precisão de engenharia', 'Geometria exata com tolerância de 1e-7 mm; volume e inércia batem com a fórmula analítica nos testes.'],
-            ['Pronto para fabricar', 'STEP exato para SolidWorks e Fusion, STL e 3MF para impressão 3D e desenho técnico com linhas ocultas.'],
+            ['Abre e entrega', 'Importa STEP, IGES, DXF e OpenSCAD; exporta STEP exato, STL e 3MF e gera o desenho técnico com linhas ocultas.'],
         ] },
         cards: { label: 'Como o Claude projeta uma peça', items: [
             ['info', '1 · Lê o manual', 'Consulta a referência de modelagem e define os parâmetros com unidades e expressões.', 'feature_reference · set_parameters'],
@@ -174,7 +177,7 @@ const spotlights = [
             ['warn', '3 · Enxerga e confere', 'Pede imagens da peça, mede distâncias exatas e calcula massa, centro de gravidade e interferências.', 'render_view · measure · analyze'],
             ['good', '4 · Entrega', 'Exporta o modelo para fabricação e gera o desenho técnico com cotas e chamadas de furos.', 'export_model · technical_drawing'],
         ] },
-        chips: { label: 'Formatos e precisão', items: ['STEP (B-rep exato)', 'STL', '3MF', 'OBJ', 'GLB', 'desenho SVG A3/A4', 'tolerância 1e-7 mm', 'furos ISO M2–M24', 'seleção por intenção'] },
+        chips: { label: 'Formatos e precisão', items: ['STEP (B-rep exato)', 'IGES', 'DXF / SVG', 'OpenSCAD', 'STL', '3MF', 'OBJ', 'GLB', 'desenho SVG A3/A4', 'tolerância 1e-7 mm', 'furos ISO M2–M24'] },
         metrics: { label: 'Medido num Ryzen 9 com 32 threads', rows: [
             ['Estudo paramétrico, 30 variantes', '30,8 s', '2,5 s'],
             ['Ganho com processamento paralelo', '', '~12×'],
@@ -260,7 +263,7 @@ const spotlights = [
 // Com `app`, a linha mostra o ícone e o link "Baixar", que baixa só o launcher (nunca o programa).
 const projects = [
     { year: 2026, title: 'Tesseract Studio', lang: 'JavaScript', stack: ['Electron', 'React', 'Vite'], cat: ['web'], desc: 'Launcher que instala, atualiza e desinstala todos os programas da Tesseract Studio.', app: 'tesseract-studio' },
-    { year: 2026, title: 'Tesseract CAD', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato que o Claude opera pelo MCP. Antes Projetista.', shot: 'assets/videos/projetista.webp', app: 'tesseract-cad' },
+    { year: 2026, title: 'Tesseract CAD', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato, montagem e simulação, que o Claude opera pelo MCP. Antes Projetista.', shot: 'assets/videos/projetista.webp', app: 'tesseract-cad' },
     { year: 2026, title: 'Tesseract Audio Editor', lang: 'JavaScript', stack: ['Electron', 'Web Audio', 'FFmpeg'], cat: ['web'], desc: 'Editor de áudio multipista com DSP próprio, som espacial 3D e 18 formatos.', app: 'tesseract-audio-editor' },
     { year: 2026, title: 'Tesseract Equalizer', lang: 'C++', stack: ['Qt 6', 'WASAPI', 'VST3'], cat: ['backend'], desc: 'Equalização e roteamento de áudio: uma fonte em várias saídas, cada uma com EQ de 16 bandas, áudio espacial e plugins VST3. Antes EqualizerX.', app: 'tesseract-equalizer' },
     { year: 2026, title: 'Tesseract Music', lang: 'JavaScript', stack: ['Electron', 'Web Audio'], cat: ['web'], desc: 'Academia de música com 8 instrumentos, 96 aulas e feedback pelo microfone. Antes Tonalis.', app: 'tesseract-music' },
@@ -270,7 +273,7 @@ const projects = [
     { year: 2026, title: 'New Craft', lang: 'GDScript', stack: ['Godot 4', 'Compute shaders'], cat: ['jogos'], desc: 'Mundo aberto em voxels com terreno até 32 km, clima e tudo gerado por código.', repo: GH + 'New-Craft' },
     { year: 2026, title: 'Tesseract Film Editor', lang: 'JavaScript', stack: ['Tauri', 'WebGL2', 'IA'], cat: ['web', 'ia'], desc: 'Editor de vídeo com edição automática por IA e servidor MCP. Antes Lumen Cut.', shot: 'assets/shots/lumen-cut.webp', app: 'tesseract-film-editor' },
     { year: 2026, title: 'Tesseract Photo Editor', lang: 'Python', stack: ['PyTorch', 'FastAPI'], cat: ['ia'], desc: 'Estúdio fotográfico local com 26 upscalers e IA generativa. Antes Ultra Upscale.', shot: 'assets/shots/ultra-upscale.webp', app: 'tesseract-photo-editor' },
-    { year: 2026, title: 'Tesseract Climatic Monitoring', lang: 'Vue', stack: ['WebGL', 'globe.gl', 'Leaflet'], cat: ['web'], desc: 'Monitoramento climático global com satélites, INPE e índice de risco. Antes Terra Viva.', demo: 'https://monitoramento-climatico.vercel.app', shot: 'assets/shots/terra-viva.webp', app: 'tesseract-climatic' },
+    { year: 2026, title: 'Tesseract Climatic Monitoring', lang: 'Vue', stack: ['WebGL', 'globe.gl', 'Leaflet'], cat: ['web'], desc: 'Monitoramento climático global com satélites, aeronaves, índice de risco e alarmes por localização. Antes Terra Viva.', demo: 'https://monitoramento-climatico.vercel.app', shot: 'assets/shots/terra-viva.webp', app: 'tesseract-climatic' },
     { year: 2026, title: 'Pokédex', lang: 'JavaScript', stack: ['React 19', 'Vite'], cat: ['web'], desc: 'Os 1025 Pokémon com filtros, favoritos e evoluções.', demo: 'https://pocket-monsters-frontend.vercel.app', repo: GH + 'pocket-monsters-frontend', shot: 'assets/shots/pokedex.webp' },
     { year: 2026, title: 'Fábrica de Vídeos', lang: 'Python', stack: ['IA', 'MoviePy'], cat: ['ia'], desc: 'Agentes de IA que roteirizam, narram e editam vídeos.', repo: GH + 'fabrica-de-videos' },
     { year: 2026, title: 'NPC AI Mod', lang: 'Java', stack: ['Fabric'], cat: ['java', 'jogos', 'ia'], desc: 'NPC com inteligência própria no Minecraft.', repo: GH + 'NPC-AI-mine' },
@@ -384,6 +387,8 @@ function videoPlayer(v, titulo) {
         </div>`;
 }
 
+const appVersion = (app) => tesseractApps.find((a) => a.app === app)?.version;
+
 function renderSpotlights() {
     const blocoLista = (b) => `
             <div class="spot-block">
@@ -411,7 +416,7 @@ function renderSpotlights() {
             <div class="spot-tags mono">
                 <span class="badge mono spot-badge">Em foco · ${String(i + 1).padStart(2, '0')}/${String(spotlights.length).padStart(2, '0')}</span>
                 ${s.live ? '<span class="badge mono live">No ar</span>' : '<span class="badge mono">App desktop</span>'}
-                ${s.app ? '<span class="badge mono ts-badge">Tesseract Studio</span>' : ''}
+                ${s.app ? `<span class="badge mono ts-badge">Tesseract Studio${appVersion(s.app) ? ` · v${appVersion(s.app)}` : ''}</span>` : ''}
                 <span class="muted">${esc(s.kicker)}${s.aka ? ` · antes ${esc(s.aka)}` : ''}</span>
             </div>
             <h3 class="spot-title ${s.title.length > 16 ? 'spot-title-long' : ''}">${s.app ? `<img class="spot-icon" src="assets/icons/${s.app}.webp" alt="" width="72" height="72">` : ''}${s.titleHtml}</h3>
@@ -761,7 +766,7 @@ function renderTesseract() {
             <div>
                 <h3>${esc(a.name)}</h3>
                 <p>${esc(a.desc)}</p>
-                <small class="mono muted">${esc(a.cat)}${a.aka ? ` · antes ${esc(a.aka)}` : ''}${a.spot ? ` · <a href="#${a.spot}">ver o caso</a>` : ''}</small>
+                <small class="mono muted">v${esc(a.version)} · ${esc(a.cat)}${a.aka ? ` · antes ${esc(a.aka)}` : ''}${a.spot ? ` · <a href="#${a.spot}">ver o caso</a>` : ''}</small>
             </div>
         </li>`).join('');
 }
