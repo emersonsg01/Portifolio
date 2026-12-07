@@ -14,6 +14,12 @@ const LAUNCHER_FILES = {
     mac: { file: 'Tesseract-Studio.dmg', label: 'macOS', note: 'Apple Silicon' },
 };
 
+// Vídeo institucional de um programa (ou do launcher, 'tesseract-studio'): assets/videos/<app>.mp4 + .webp.
+// Os originais em 1080p (16:9 e 9:16) ficam na release videos-v1 do repositório de releases.
+function appVideo(app) {
+    return { src: `assets/videos/${app}.mp4`, poster: `assets/videos/${app}.webp` };
+}
+
 // Programas da Tesseract Studio (mesmos ids e ícones do catálogo do launcher).
 // `spot` liga ao estudo de caso, quando existe; `aka` é o nome antigo.
 // `version` é a versão atual no catálogo do launcher (catalog/catalog.json); atualize junto.
@@ -124,7 +130,7 @@ const spotlights = [
         lead: 'Um painel que cruza satélites, agências meteorológicas e redes de sensores do mundo inteiro para responder uma pergunta simples: o que está acontecendo com o clima neste lugar, agora?',
         shot: 'assets/shots/terra-viva.webp',
         shotAlt: 'Tela Planeta do Tesseract Climatic Monitoring: globo 3D com focos de queimada sobre a América do Sul',
-        video: { src: 'assets/videos/terra-viva.mp4', poster: 'assets/videos/terra-viva.webp' },
+        video: appVideo('tesseract-climatic'),
         demo: 'https://monitoramento-climatico.vercel.app',
         stack: ['Vue 2', 'Vuetify', 'globe.gl', 'three.js', 'WebGL', 'Leaflet', 'axios'],
         problem: { label: 'O problema', text: 'Os dados sobre o clima existem, mas estão espalhados: queimadas no INPE, sismos no USGS, imagens de satélite na NASA, previsão em outro serviço. Cada fonte mostra só uma parte. O Tesseract Climatic Monitoring junta todas num lugar e, mais importante, cruza umas com as outras.' },
@@ -160,7 +166,7 @@ const spotlights = [
         aka: 'Projetista',
         kicker: 'CAD paramétrico com IA · app para Windows',
         lead: 'Um CAD paramétrico de verdade, com kernel B-rep exato, em que o Claude modela, enxerga e valida a peça pelo MCP enquanto você acompanha cada passo ao vivo na tela.',
-        video: { src: 'assets/videos/projetista.mp4', poster: 'assets/videos/projetista.webp' },
+        video: appVideo('tesseract-cad'),
         stack: ['JavaScript', 'Electron', 'OpenCascade (WASM)', 'WebGL', 'Web Workers', 'Node.js', 'MCP'],
         problem: { label: 'A ideia', text: 'CAD profissional custa caro e a IA ainda não modela peças de verdade. O Tesseract CAD junta o fluxo dos grandes CADs (linha do tempo do Fusion 360, esboços do FreeCAD, assistente de furos do SolidWorks, interface do Inventor) sobre o kernel exato do OpenCascade, e abre tudo para o Claude por um servidor MCP nativo.' },
         list: { label: 'O que ele faz', items: [
@@ -195,7 +201,7 @@ const spotlights = [
         kicker: 'Editor de vídeo com IA · app para Windows',
         lead: 'Um editor de vídeo completo, escrito em HTML, CSS e JavaScript puros, que roda no navegador ou como programa instalável. Você descreve a edição e a IA corta, cria títulos animados, aplica cor, efeitos e transições sozinha.',
         shot: 'assets/shots/lumen-cut.webp',
-        video: { src: 'assets/videos/lumen-cut.mp4', poster: 'assets/videos/lumen-cut.webp' },
+        video: appVideo('tesseract-film-editor'),
         shotAlt: 'Tesseract Film Editor com um projeto aberto: prévia com título animado, linha do tempo com quatro clipes, transições e trilha de áudio',
         stack: ['JavaScript', 'WebGL2', 'WebCodecs', 'FFmpeg.wasm', 'Tauri', 'Rust', 'FFmpeg', 'Real-ESRGAN', 'MCP'],
         problem: { label: 'A ideia', text: 'Editores profissionais são pesados e caros; os de navegador são limitados. O Tesseract Film Editor usa o melhor de cada lado: no navegador, WebGL2 e WebCodecs põem a GPU para compor e codificar; no desktop (Tauri + Rust), o FFmpeg nativo exporta sem limite de memória, com todos os núcleos ou o codificador da placa. São cerca de 12.700 linhas de JavaScript sem nenhuma etapa de build.' },
@@ -230,6 +236,7 @@ const spotlights = [
         kicker: 'Estúdio fotográfico com IA · 100% local',
         lead: 'Lightroom, Photoshop, Topaz e um diagramador de álbuns num só programa, rodando no seu PC, em qualquer GPU ou só na CPU, sem nuvem e sem assinatura.',
         shot: 'assets/shots/ultra-upscale.webp',
+        video: appVideo('tesseract-photo-editor'),
         shotAlt: 'IA Studio do Tesseract Photo Editor com a Auto-Mágica e as receitas prontas de upscale e restauração',
         stack: ['Python', 'PyTorch', 'FastAPI', 'diffusers', 'spandrel', 'ONNX', 'C#', 'HTML/CSS/JS'],
         problem: { label: 'A ideia', text: 'Quem trabalha com foto paga várias assinaturas e manda as imagens para a nuvem. O Tesseract Photo Editor junta o fluxo inteiro (catalogar, revelar, editar, restaurar e diagramar) num app local, só com modelos de IA abertos, e tem instalador próprio que detecta a GPU e baixa o PyTorch certo.' },
@@ -263,7 +270,7 @@ const spotlights = [
 // Com `app`, a linha mostra o ícone e o link "Baixar", que baixa só o launcher (nunca o programa).
 const projects = [
     { year: 2026, title: 'Tesseract Studio', lang: 'JavaScript', stack: ['Electron', 'React', 'Vite'], cat: ['web'], desc: 'Launcher que instala, atualiza e desinstala todos os programas da Tesseract Studio.', app: 'tesseract-studio' },
-    { year: 2026, title: 'Tesseract CAD', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato, montagem e simulação, que o Claude opera pelo MCP. Antes Projetista.', shot: 'assets/videos/projetista.webp', app: 'tesseract-cad' },
+    { year: 2026, title: 'Tesseract CAD', lang: 'JavaScript', stack: ['Electron', 'OpenCascade', 'MCP'], cat: ['ia'], desc: 'CAD paramétrico com kernel B-rep exato, montagem e simulação, que o Claude opera pelo MCP. Antes Projetista.', shot: 'assets/videos/tesseract-cad.webp', app: 'tesseract-cad' },
     { year: 2026, title: 'Tesseract Audio Editor', lang: 'JavaScript', stack: ['Electron', 'Web Audio', 'FFmpeg'], cat: ['web'], desc: 'Editor de áudio multipista com DSP próprio, som espacial 3D e 18 formatos.', app: 'tesseract-audio-editor' },
     { year: 2026, title: 'Tesseract Equalizer', lang: 'C++', stack: ['Qt 6', 'WASAPI', 'VST3'], cat: ['backend'], desc: 'Equalização e roteamento de áudio: uma fonte em várias saídas, cada uma com EQ de 16 bandas, áudio espacial e plugins VST3. Antes EqualizerX.', app: 'tesseract-equalizer' },
     { year: 2026, title: 'Tesseract Music', lang: 'JavaScript', stack: ['Electron', 'Web Audio'], cat: ['web'], desc: 'Academia de música com 8 instrumentos, 96 aulas e feedback pelo microfone. Antes Tonalis.', app: 'tesseract-music' },
@@ -512,7 +519,8 @@ function renderLangs() {
 }
 
 function setupVideos() {
-    const frames = document.querySelectorAll('.video-frame');
+    // Só os vídeos que tocam sozinhos na página (a janela de vídeo, #videoDialog, cuida do seu).
+    const frames = document.querySelectorAll('.video-frame:not(.com-som)');
     const io = 'IntersectionObserver' in window && !reduceMotion
         ? new IntersectionObserver((entries) => {
             entries.forEach(({ target, isIntersecting }) => {
@@ -767,8 +775,30 @@ function renderTesseract() {
                 <h3>${esc(a.name)}</h3>
                 <p>${esc(a.desc)}</p>
                 <small class="mono muted">v${esc(a.version)} · ${esc(a.cat)}${a.aka ? ` · antes ${esc(a.aka)}` : ''}${a.spot ? ` · <a href="#${a.spot}">ver o caso</a>` : ''}</small>
+                <button class="ts-play mono" type="button" data-video="${a.app}" data-title="${esc(a.name)}"><span aria-hidden="true">▶</span> Vídeo · 28 s</button>
             </div>
         </li>`).join('');
+    document.getElementById('tsVideo').innerHTML = videoPlayer(appVideo('tesseract-studio'), 'Tesseract Studio');
+}
+
+// Vídeo de um programa numa janela, com som e controles (botão "Vídeo" de cada card da seção 03).
+function setupVideoDialog() {
+    const dlg = document.getElementById('videoDialog');
+    const video = dlg.querySelector('video');
+    const title = dlg.querySelector('h3');
+    document.getElementById('tsApps').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-video]');
+        if (!b) return;
+        const v = appVideo(b.dataset.video);
+        document.querySelectorAll('.video-frame.com-som video').forEach((outro) => outro.pause());
+        title.textContent = b.dataset.title;
+        Object.assign(video, { src: v.src, poster: v.poster });
+        video.setAttribute('aria-label', `Vídeo de apresentação do ${b.dataset.title}`);
+        dlg.showModal();
+        video.play().catch(() => {});
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+    dlg.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
 }
 
 // Qualquer botão "Baixar" de programa Tesseract baixa o launcher (e diz por onde instalar).
@@ -999,6 +1029,7 @@ document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 renderSpotlights();
 renderTesseract();
 setupLauncherLinks();
+setupVideoDialog();
 renderFeatured();
 renderProjects('todos');
 renderLangs();

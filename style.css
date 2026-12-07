@@ -814,6 +814,23 @@ kbd { font-family: var(--mono); font-size: 0.8em; padding: 1px 6px; border: 1px 
 .ts-app p { color: var(--muted); font-size: 0.88rem; line-height: 1.5; margin: 4px 0 6px; }
 .ts-app small { font-size: 0.66rem; }
 .ts-app small a { color: var(--accent); }
+.ts-play {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    padding: 6px 12px; border-radius: 999px; font-size: 0.66rem;
+    color: var(--text); background: transparent; border: 1px solid var(--line-2);
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.ts-play:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.video-dialog {
+    width: min(1100px, 94vw); margin: auto; padding: 16px; border-radius: var(--radius);
+    background: var(--surface); color: var(--text); border: 1px solid var(--line-2);
+}
+.video-dialog::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.video-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.video-dialog-head h3 { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.02em; }
+.video-dialog-head button { padding: 6px 12px; border-radius: 999px; font-size: 0.68rem; color: var(--text); background: transparent; border: 1px solid var(--line-2); }
+.video-dialog-head button:hover { border-color: var(--text); }
 
 @media (max-width: 960px) {
     .ts { grid-template-columns: 1fr; }

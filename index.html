@@ -190,6 +190,7 @@
                             </div>
                         </div>
                         <p>Página inicial com as novidades, loja, biblioteca e a página de cada programa com vídeo e notas da versão. Os programas são instalados só pelo launcher.</p>
+                        <div id="tsVideo"></div>
                         <div class="ts-downloads" id="tsDownloads"></div>
                         <p class="ts-note mono muted">Grátis · sem assinatura digital ainda: se o Windows avisar, clique em <b>Mais informações → Executar assim mesmo</b> · <a id="tsAllVersions" href="#" target="_blank" rel="noopener">todas as versões ↗</a></p>
                     </div>
@@ -321,6 +322,15 @@
             <ul class="palette-list" id="paletteList" role="listbox"></ul>
         </div>
     </div>
+
+    <!-- VÍDEO DE UM PROGRAMA (botão "Vídeo" na seção Tesseract Studio) -->
+    <dialog class="video-dialog" id="videoDialog" aria-label="Vídeo de apresentação">
+        <div class="video-dialog-head">
+            <h3></h3>
+            <button class="mono" type="button" data-close aria-label="Fechar vídeo">Fechar ✕</button>
+        </div>
+        <div class="video-frame com-som"><video controls playsinline preload="none"></video></div>
+    </dialog>
 
     <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
